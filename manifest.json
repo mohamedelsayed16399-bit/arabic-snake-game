@@ -1,0 +1,12 @@
+{
+  "name": "لعبة الثعبان",
+  "short_name": "لعبة الثعبان",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#12171f",
+  "theme_color": "#12171f",
+  "icons": []
+}
