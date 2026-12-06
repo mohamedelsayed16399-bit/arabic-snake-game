@@ -41,7 +41,7 @@ const code=$('#code'), hl=$('#highlight'), nums=$('#lineNumbers'),
 /* --- syntax highlight --- */
 const KWS=Object.keys(Barmej.KEYWORDS).concat(['صنف','جديد','يرث','هذا','الأب','استورد']);
 const KW_RE=new RegExp('('+KWS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function highlight(src){
   const lines=src.split('\n'); const out=[];
   for(const line of lines){
@@ -512,7 +512,7 @@ function lintRun(){ const r=BarmejLint.lint(code.value); const B=$('#lintBody');
   else{ html+='<div class="lint-list">'; r.issues.forEach(i=>{ html+='<button class="lint-item lint-'+i.sev+'" data-line="'+i.line+'"><span class="lint-ln">س'+i.line+'</span><span class="lint-ic">'+ic[i.sev]+'</span><span class="lint-tx"><b>'+nm[i.sev]+':</b> '+i.msg.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(i.tip?'<small>'+i.tip.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</small>':'')+'</span></button>'; }); html+='</div>'; }
   B.innerHTML=html; B.querySelectorAll('.lint-item').forEach(b=>b.addEventListener('click',()=>lintGo(+b.dataset.line))); $('#lintModal').classList.remove('hidden'); }
 /* --- اشرح الكود --- */
-function explainRun(){ const r=BarmejExplain.explain(code.value); const B=$('#explainBody'); const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function explainRun(){ const r=BarmejExplain.explain(code.value); const B=$('#explainBody'); const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   let html='<h2>🧠 شرح الكود بالعربي البسيط</h2>';
   if(r.error){ html+='<p class="lint-ok">⛔ الكود فيه خطأ في الكتابة، صلّحه الأول:<br><b>'+esc(r.error)+'</b></p>'; }
   else if(!r.rows.length){ html+='<p class="lint-ok">المحرر فاضي — اكتب كود وارجع هنا 🙂</p>'; }
@@ -522,14 +522,14 @@ function explainRun(){ const r=BarmejExplain.explain(code.value); const B=$('#ex
 $('#explainBtn').addEventListener('click',explainRun); $('#explainAgain').addEventListener('click',explainRun); $('#explainClose').addEventListener('click',()=>$('#explainModal').classList.add('hidden'));
 $('#explainModal').addEventListener('click',e=>{ if(e.target.id==='explainModal') $('#explainModal').classList.add('hidden'); });
 /* --- مختبر الاختبارات --- */
-function testShow(r){ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); const O=$('#testOut'); if(!r.total){ O.innerHTML='<p class="lint-sub">لسه مفيش حالات. اكتب حالة أو دوس «ولّد حالات من كودي».</p>'; return; }
+function testShow(r){ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); const O=$('#testOut'); if(!r.total){ O.innerHTML='<p class="lint-sub">لسه مفيش حالات. اكتب حالة أو دوس «ولّد حالات من كودي».</p>'; return; }
   const col=r.pass===r.total?'#34d399':r.pass>0?'#fbbf24':'#f87171';
   let h='<div class="test-bar"><div style="width:'+Math.round(100*r.pass/r.total)+'%;background:'+col+'"></div></div><div class="lint-sub" style="margin:6px 0">'+(r.pass===r.total?'🎉 ':'')+r.pass+' من '+r.total+' نجحت</div><div class="lint-list">';
   r.res.forEach(x=>{ h+='<button class="lint-item '+(x.ok?'lint-info':'lint-err')+'" data-l="'+x.c.line+'"><span class="lint-ln">س'+x.c.line+'</span><span class="lint-ic">'+(x.ok?'✅':'❌')+'</span><span class="lint-tx">'+esc(x.c.expr||x.c.raw)+(x.ok?' ← '+esc(x.got):(x.msg?'<small>'+esc(x.msg)+'</small>':'<small>المتوقع «'+esc(x.c.expected)+'» لكن طلع «'+esc(x.got)+'»</small>'))+'</span></button>'; }); O.innerHTML=h+'</div>'; }
 function testRun(){ const t=$('#testCases').value; try{ localStorage.setItem('barmej-tests',t); }catch(e){} const r=BarmejTester.run(code.value,t); testShow(r); if(r.total&&r.pass===r.total){ try{ toast('🧪 كل الاختبارات نجحت'); }catch(e){} } }
 $('#testBtn').addEventListener('click',()=>{ let t=''; try{ t=localStorage.getItem('barmej-tests')||''; }catch(e){} $('#testCases').value=t; $('#testOut').innerHTML=''; $('#testModal').classList.remove('hidden'); if(t.trim()) testRun(); });
 $('#testRun').addEventListener('click',testRun);
-$('#testSnap').addEventListener('click',()=>{ const s=BarmejTester.snapshot(code.value); if(s.error){ $('#testOut').innerHTML='<p class="lint-ok">⛔ '+s.error+'</p>'; return; } if(!s.lines.length){ $('#testOut').innerHTML='<p class="lint-ok">مفيش دوال في كودك أولد منها حالات. اكتب دالة الأول (دالة اسمها(معاملات) { ... }).</p>'; return; } $('#testCases').value=s.lines.join('\n'); testRun(); });
+$('#testSnap').addEventListener('click',()=>{ const s=BarmejTester.snapshot(code.value); if(s.error){ $('#testOut').innerHTML='<p class="lint-ok">⛔ '+esc(s.error)+'</p>'; return; } if(!s.lines.length){ $('#testOut').innerHTML='<p class="lint-ok">مفيش دوال في كودك أولد منها حالات. اكتب دالة الأول (دالة اسمها(معاملات) { ... }).</p>'; return; } $('#testCases').value=s.lines.join('\n'); testRun(); });
 $('#testClose').addEventListener('click',()=>$('#testModal').classList.add('hidden'));
 $('#testModal').addEventListener('click',e=>{ if(e.target.id==='testModal') $('#testModal').classList.add('hidden'); });
 $('#lintBtn').addEventListener('click',lintRun); $('#lintAgain').addEventListener('click',lintRun); $('#lintClose').addEventListener('click',()=>$('#lintModal').classList.add('hidden'));
@@ -827,7 +827,7 @@ $('#checkChallenge').addEventListener('click',()=>{
   const finished=p=>get(p).done.length>=p.steps.length;
   window.barmejProjectsDone=()=>PR.filter(finished).length;
   const list=$('#projList'), body=$('#projBody');
-  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function runCode(src){ const out=[], ops=[];
     const io={print:s=>{ if(out.length<300) out.push(String(s)); },ask:()=> '5',draw:o=>{ if(ops.length<30000) ops.push(o); }};
     const r=Barmej.runSource(src,io,{maxSteps:3e6}); return {r,out,ops}; }
@@ -891,7 +891,7 @@ $('#checkChallenge').addEventListener('click',()=>{
   window.barmejPathPassed=passedCount;
   const status=k=>{ if(passed(k)) return 'passed'; if(k>0&&!passed(k-1)) return 'locked'; return lessonsIn(k).d>=need(k)?'ready':'study'; };
   const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function render(){
     const pc=passedCount(); let h='<h2>🎓 مسار برمِج (٥ مستويات + امتحانات)</h2>';
     h+='<p class="proj-desc">كل مستوى ليه امتحان ٥ أسئلة، النجاح من ٤ من ٥. الامتحان بيفتح لما تخلّص نص دروس المستوى، والمستوى اللي بعده بيفتح لما تنجح. أسئلة الأكواد إجاباتها متحقق منها بتشغيل الكود فعلاً.</p>';
