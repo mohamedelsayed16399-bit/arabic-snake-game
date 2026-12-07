@@ -474,3 +474,9 @@ body.app-mode .app-title{ margin-inline-end:auto; font-weight:800; color:#2dd4a7
 .viz-bar{background:#38bdf8;border-radius:3px 3px 0 0;box-sizing:border-box;border-left:1px solid #050b17}.viz-bar.hi{background:#fbbf24}.viz-bar.sw{background:#f87171}.viz-bar.ok{background:#34d399}
 .viz-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.viz-sp{font-size:13px;display:flex;gap:6px;align-items:center}.viz-stat{font-size:13px;color:#fbbf24}
 .viz-code-h{margin-top:6px;font-size:13px;opacity:.8}.viz-code{background:#030812;border-radius:8px;padding:10px;white-space:pre-wrap;overflow:auto}
+
+/* SIM-FIX-6 (R6 item 10): tap targets >=44px @390 — real controls only.
+   By-design exceptions (NOT enlarged): #code (hidden typing-capture editor
+   textarea), .pkey on-screen piano keys, native range/checkbox inputs. */
+.tab,button.ghost,.actions button,button.run,button.run.small,.choice-chip,.lesson-item,#docsSearch,.cert-name{min-height:44px}
+.actions button,#fontDown,#fontUp{min-width:44px}

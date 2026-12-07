@@ -26,11 +26,11 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 .tb .i{font-size:20px;display:block}
 .tb.sel{border-color:#ffd24a;background:#2c3c66}
 .tb small{color:#9db4e8;display:block;font-size:10.5px}
-button.b{background:#2d5bd6;border:0;color:#fff;border-radius:8px;padding:5px 10px;font-family:inherit;font-size:12.5px;margin:2px;cursor:pointer}
+button.b{background:#2d5bd6;border:0;color:#fff;border-radius:8px;padding:5px 10px;font-family:inherit;font-size:12.5px;margin:2px;cursor:pointer;min-height:44px;min-width:44px} /* SIM-FIX-6 (R6 item 10): tap targets >=44px @390 */
 button.b.r{background:#c0392b}button.b.g{background:#1e8f4e}button.b.o{background:#8a6d14}
 #ctrl{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 select,input[type=range]{font-family:inherit}
-select{background:#1b2a49;color:#fff;border:1px solid #2a3b60;border-radius:8px;padding:3px}
+select{background:#1b2a49;color:#fff;border:1px solid #2a3b60;border-radius:8px;padding:3px;min-height:44px} /* SIM-FIX-6 (R6 item 10): tap targets >=44px @390; #tax range input is by-design (thumb is the real target) */
 #banner{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#ffb300;color:#222;padding:6px 14px;border-radius:14px;font-size:13px;font-weight:bold;display:none;max-width:90%;text-align:center;z-index:5}
 #toast{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#000c;border:1px solid #567;padding:6px 14px;border-radius:12px;font-size:13px;display:none;z-index:5;max-width:92%;text-align:center}
 #over{position:absolute;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;text-align:center;flex-direction:column;gap:12px;font-size:18px}
