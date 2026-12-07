@@ -479,4 +479,4 @@ body.app-mode .app-title{ margin-inline-end:auto; font-weight:800; color:#2dd4a7
    By-design exceptions (NOT enlarged): #code (hidden typing-capture editor
    textarea), .pkey on-screen piano keys, native range/checkbox inputs. */
 .tab,button.ghost,.actions button,button.run,button.run.small,.choice-chip,.lesson-item,#docsSearch,.cert-name{min-height:44px}
-.actions button,#fontDown,#fontUp{min-width:44px}
+.actions button,button.ghost{min-width:44px}
